@@ -1,0 +1,91 @@
+/* General Styles */
+.sudoku-container {
+    text-align: center;
+    font-family: Arial, sans-serif;
+  }
+  
+  .buttons {
+    margin-top: 20px;
+  }
+  
+  button {
+    margin: 0 10px;
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    background-color: #4caf50;
+    color: white;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+  }
+  
+  button:hover {
+    background-color: #45a049;
+  }
+  
+  .message {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #333;
+  }
+  
+  /* 3x3 Grid */
+  .grid-3x3 {
+    display: grid;
+    grid-template-columns: repeat(3, 50px); /* 3 columns, each 50px wide */
+    gap: 5px;
+    margin: 40px auto;
+    margin-left: 40em;
+    
+    
+  }
+  
+  .cell-3x3 {
+    background-color:aliceblue;
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    font-size: 20px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+  }
+  
+  /* 5x5 Grid */
+  .grid-5x5 {
+    display: grid;
+    grid-template-columns: repeat(5, 50px); /* 5 columns, each 50px wide */
+    gap: 5px;
+    margin: 40px ;
+    margin-left: 40em;
+  }
+  
+  .cell-5x5 {
+    background-color:aliceblue;
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    font-size: 20px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+  }
+  
+  /* 9x9 Grid */
+  .grid-9x9 {
+    display: grid;
+    grid-template-columns: repeat(9, 40px); /* 9 columns, each 40px wide */
+    gap: 5px;
+    margin: 40px auto;
+    margin-left: 35em;
+  }
+  
+  .cell-9x9 {
+    background-color:aliceblue;
+    width: 40px;
+    height: 40px;
+    text-align: center;
+    font-size: 18px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+  }
+  

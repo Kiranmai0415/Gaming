@@ -1,0 +1,144 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+ 
+  .container {
+    display: flex; /* Makes the board and keys side by side */
+    align-items: center; /* Vertically aligns the items */
+    justify-content: center; /* Horizontally centers the items */
+    gap: 20px; /* Adds space between the board and the keys */
+  }
+  
+  .wrapper {
+    display: flex;
+    align-items: center;
+    background-color: #15181b;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  }
+  
+  .game-board-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 20px; /* Space between board and keys */
+  }
+  
+  .game-details {
+    display: flex;
+    justify-content: space-between;
+    width: 220px;
+    margin-bottom: 15px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  
+  .score,
+  .high-score {
+    font-size: 18px;
+    color: #fff;
+  }
+  
+  .play-board {
+    display: grid;
+    grid-template-columns: repeat(15, 20px);
+    grid-template-rows: repeat(15, 20px);
+    gap: 1px;
+    border: 2px solid #ffffff;
+    background-color: #1a2128;
+    border-radius: 10px;
+  }
+  
+  .food {
+    background-color: #ff4d4d;
+    border-radius: 50%;
+    width: 90%;
+    height: 90%;
+  }
+  
+  .head {
+    background-color: #32cd32;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .tail {
+    background-color: #228b22;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .arrow-keys {
+    display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-top: -15em;
+        margin-left: 20em;
+    }
+  
+  
+  .arrow-btn {
+    background-color: #4caf50;
+    border: none;
+    padding: 15px;
+    margin: 5px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  
+  .arrow-btn:hover {
+    background-color: #45a049;
+    transform: translateY(-3px);
+  }
+  
+  .arrow-btn:active {
+    background-color: #388e3c;
+    transform: translateY(1px);
+  }
+  
+  .arrow-keys div {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .arrow-btn.up {
+    grid-column: 1;
+  }
+  
+  .arrow-btn.down {
+    grid-column: 1;
+  }
+  
+  /* Small screens (e.g., mobile devices) */
+  @media (max-width: 600px) {
+    .wrapper {
+      flex-direction: column;
+      padding: 15px;
+    }
+  
+    .game-board-container {
+      margin-right: 0;
+      margin-bottom: 20px; /* Space between board and keys in column view */
+    }
+  
+    .arrow-btn {
+      font-size: 14px;
+      padding: 12px;
+    }
+  
+    .play-board {
+      width: 250px;
+      height: 250px;
+    }
+  }
+  
