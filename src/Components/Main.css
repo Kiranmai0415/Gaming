@@ -1,53 +1,104 @@
-/* General container styling */
-*{
-    background-color: aqua;
-}
-h1 {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-button {
-    margin: 0; /* Remove default margin */
-    padding: 10px 15px;
-    font-size: 16px;
-    cursor: pointer;
-    background-color: #4caf50;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    transition: background-color 0.3s;
+/* Page container */
+.main-container {
+  padding: 20px;
+  text-align: center;
+  min-height: 100vh;
+  background: #0f172a;
 }
 
-button:hover {
-    background-color: #45a049;
+/* Title */
+.title {
+  font-size: 2.5rem;
+  color: #ffffff;
+  margin-bottom: 25px;
 }
 
-/* Image and button alignment */
+/* Grid layout */
 .game-selection {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 10px;
 }
 
-.game-item {
-    display: flex; /* Align image and button side-by-side */
-    align-items: center;
-    gap: 15px; /* Space between image and button */
+/* Game card */
+.game-card {
+  background: #1e293b;
+  padding: 16px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.game-selection img {
-    width: 20vw; /* Ensure equal width */
-    height: 40vh; /* Ensure equal height */
-    object-fit: cover; /* Keep images cropped proportionally */
-    border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+.game-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
 }
 
-/* Game rendering container */
-.game-display {
-    margin-top: 30px;
-    text-align: center;
+/* Game images (DESKTOP & TABLET) */
+.game-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 14px;
+  image-rendering: auto;
+}
+
+/* Button */
+.game-card button {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-weight: 500;
+  background: #2563eb;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.game-card button:hover {
+  background: #1d4ed8;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.2rem;
+  }
+
+  .game-card img {
+    height: 200px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .main-container {
+    padding: 15px;
+  }
+
+  .title {
+    font-size: 1.9rem;
+  }
+
+  .game-selection {
+    grid-template-columns: 1fr;
+  }
+
+  .game-card {
+    padding: 18px;
+  }
+
+  .game-card img {
+    height: 240px;     /* IMPORTANT: Clear & big image */
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .game-card button {
+    font-size: 1.05rem;
+    padding: 12px;
+  }
 }

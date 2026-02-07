@@ -1,76 +1,90 @@
 import React, { useState } from "react";
-import './Styles';
+import { useNavigate } from "react-router-dom";
+import "./Styles";
 
 // Gesture emoji mappings
 const gestures = {
-    Rock: "✊",
-    Paper: "🤚",
-    Scissors: "✌️",
+  Rock: "✊",
+  Paper: "🤚",
+  Scissors: "✌️",
 };
 
 const RockPaperScissors = () => {
-    const [userChoice, setUserChoice] = useState("");
-    const [computerChoice, setComputerChoice] = useState("");
-    const [result, setResult] = useState("");
+  const navigate = useNavigate();
 
-    const choices = ["Rock", "Paper", "Scissors"]; // This should be an array of strings
+  const [userChoice, setUserChoice] = useState("");
+  const [computerChoice, setComputerChoice] = useState("");
+  const [result, setResult] = useState("");
 
-    const getRandomChoice = () => choices[Math.floor(Math.random() * choices.length)];
+  const choices = ["Rock", "Paper", "Scissors"];
 
-    const determineWinner = (user, computer) => {
-        if (user === computer) return "It's a tie!";
-        if (
-            (user === "Rock" && computer === "Scissors") ||
-            (user === "Paper" && computer === "Rock") ||
-            (user === "Scissors" && computer === "Paper")
-        ) return "You win!";
-        return "You lose!";
-    };
+  const getRandomChoice = () =>
+    choices[Math.floor(Math.random() * choices.length)];
 
-    const handleChoice = (choice) => {
-        const computer = getRandomChoice();
-        setUserChoice(choice);
-        setComputerChoice(computer);
-        setResult(determineWinner(choice, computer));
-    };
+  const determineWinner = (user, computer) => {
+    if (user === computer) return "It's a tie!";
+    if (
+      (user === "Rock" && computer === "Scissors") ||
+      (user === "Paper" && computer === "Rock") ||
+      (user === "Scissors" && computer === "Paper")
+    )
+      return "You win!";
+    return "You lose!";
+  };
 
-    return (
-        <>
-            <h1 className="title">Rock Paper Scissors</h1>
-            <div className="container">
-                <div className="choices">
-                    {choices.map((choice) => (
-                        <button
-                            key={choice}
-                            className="button"
-                            onClick={() => handleChoice(choice)}  // choice is a string here
-                        >
-                            {gestures[choice]} {choice}  {/* Using gestures object to get the emoji */}
-                        </button>
-                    ))}
-                </div>
-            </div>
-            <div>
-                {userChoice && (
-                    <div className="result">
-                        <p>Your Choice: {gestures[userChoice]} {userChoice}</p>
-                        <p>Computer's Choice: {gestures[computerChoice]} {computerChoice}</p>
-                        <h2>{result}</h2>
-                        <button
-                            className="resetButton"
-                            onClick={() => {
-                                setUserChoice("");
-                                setComputerChoice("");
-                                setResult("");
-                            }}
-                        >
-                            Play Again
-                        </button>
-                    </div>
-                )}
-            </div>
-        </>
-    );
+  const handleChoice = (choice) => {
+    const computer = getRandomChoice();
+    setUserChoice(choice);
+    setComputerChoice(computer);
+    setResult(determineWinner(choice, computer));
+  };
+
+  const handleReset = () => {
+    setUserChoice("");
+    setComputerChoice("");
+    setResult("");
+  };
+
+  return (
+    <>
+      {/* Back Button */}
+      <button className="backButton" onClick={() => navigate("/")}>
+        ← Back to Home
+      </button>
+
+      <h1 className="title">Rock Paper Scissors</h1>
+
+      <div className="container">
+        <div className="choices">
+          {choices.map((choice) => (
+            <button
+              key={choice}
+              className="button"
+              onClick={() => handleChoice(choice)}
+            >
+              {gestures[choice]} {choice}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {userChoice && (
+        <div className="result">
+          <p>
+            Your Choice: {gestures[userChoice]} {userChoice}
+          </p>
+          <p>
+            Computer's Choice: {gestures[computerChoice]} {computerChoice}
+          </p>
+          <h2>{result}</h2>
+
+          <button className="resetButton" onClick={handleReset}>
+            Play Again
+          </button>
+        </div>
+      )}
+    </>
+  );
 };
 
 export default RockPaperScissors;

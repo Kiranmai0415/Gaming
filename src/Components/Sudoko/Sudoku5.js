@@ -1,7 +1,10 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Sudoko.css";
 
-const initialGrid = Array(5).fill("").map(() => Array(5).fill("")); // Empty 5x5 grid
+const initialGrid = Array(5)
+  .fill("")
+  .map(() => Array(5).fill(""));
 
 const solvedGrid = [
   [1, 2, 3, 4, 5],
@@ -11,31 +14,28 @@ const solvedGrid = [
   [2, 1, 5, 3, 4],
 ];
 
-// Function to validate the 5x5 Sudoku grid
 const isValidSudoku5x5 = (grid) => {
   const checkUnique = (arr) => {
     const filtered = arr.filter((num) => num !== "");
     return new Set(filtered).size === filtered.length;
   };
 
-  // Check rows and columns
   for (let i = 0; i < 5; i++) {
     const row = grid[i];
     const col = grid.map((row) => row[i]);
     if (!checkUnique(row) || !checkUnique(col)) return false;
   }
-
-  // For 5x5, there are no additional subgrids to check
   return true;
 };
 
 const Sudoku5x5 = () => {
+  const navigate = useNavigate();
   const [grid, setGrid] = useState(initialGrid);
   const [message, setMessage] = useState("");
 
   const handleChange = (row, col, value) => {
     if (value === "" || /^[1-5]$/.test(value)) {
-      const newGrid = [...grid.map((row) => [...row])];
+      const newGrid = grid.map((r) => [...r]);
       newGrid[row][col] = value;
       setGrid(newGrid);
     }
@@ -55,13 +55,14 @@ const Sudoku5x5 = () => {
   };
 
   const showSolution = () => {
-    setGrid(solvedGrid.map((row) => row.map(String))); // Display solved grid
+    setGrid(solvedGrid.map((row) => row.map(String)));
     setMessage("Here's the solution!");
   };
 
   return (
     <div className="sudoku-container">
-      <h1>5x5 Sudoku Game</h1>
+      <h1>5×5 Sudoku Game</h1>
+
       <div className="grid-5x5">
         {grid.map((row, rowIndex) =>
           row.map((cell, colIndex) => (
@@ -77,12 +78,19 @@ const Sudoku5x5 = () => {
           ))
         )}
       </div>
+
       <div className="buttons">
-        <button onClick={checkSolution}>Check Solution</button>
+        <button onClick={checkSolution}>Check</button>
         <button onClick={resetGame}>Reset</button>
-        <button onClick={showSolution}>Show Solution</button>
+        <button onClick={showSolution}>Solution</button>
       </div>
+
       {message && <p className="message">{message}</p>}
+
+      {/* 🔙 Back Button */}
+      <button className="back-btn" onClick={() => navigate("/")}>
+        ⬅ Back to Home
+      </button>
     </div>
   );
 };

@@ -1,7 +1,10 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Sudoko.css";
 
-const initialGrid = Array(9).fill("").map(() => Array(9).fill("")); // Empty 9x9 grid
+const initialGrid = Array(9)
+  .fill("")
+  .map(() => Array(9).fill(""));
 
 const solvedGrid = [
   [5, 3, 4, 6, 7, 8, 9, 1, 2],
@@ -15,21 +18,18 @@ const solvedGrid = [
   [3, 4, 5, 2, 8, 6, 1, 7, 9],
 ];
 
-// Function to validate the 9x9 Sudoku grid
 const isValidSudoku9x9 = (grid) => {
   const checkUnique = (arr) => {
     const filtered = arr.filter((num) => num !== "");
     return new Set(filtered).size === filtered.length;
   };
 
-  // Check rows and columns
   for (let i = 0; i < 9; i++) {
     const row = grid[i];
     const col = grid.map((row) => row[i]);
     if (!checkUnique(row) || !checkUnique(col)) return false;
   }
 
-  // Check subgrids
   for (let r = 0; r < 9; r += 3) {
     for (let c = 0; c < 9; c += 3) {
       const subgrid = [];
@@ -46,12 +46,14 @@ const isValidSudoku9x9 = (grid) => {
 };
 
 const Sudoku9x9 = () => {
+  const navigate = useNavigate();
+
   const [grid, setGrid] = useState(initialGrid);
   const [message, setMessage] = useState("");
 
   const handleChange = (row, col, value) => {
     if (value === "" || /^[1-9]$/.test(value)) {
-      const newGrid = [...grid.map((row) => [...row])];
+      const newGrid = grid.map((r) => [...r]);
       newGrid[row][col] = value;
       setGrid(newGrid);
     }
@@ -71,13 +73,19 @@ const Sudoku9x9 = () => {
   };
 
   const showSolution = () => {
-    setGrid(solvedGrid.map((row) => row.map(String))); // Display solved grid
+    setGrid(solvedGrid.map((row) => row.map(String)));
     setMessage("Here's the solution!");
   };
 
   return (
     <div className="sudoku-container">
+      {/* Back Button */}
+      <button className="backButton" onClick={() => navigate("/")}>
+        ← Back to Home
+      </button>
+
       <h1>9x9 Sudoku Game</h1>
+
       <div className="grid-9x9">
         {grid.map((row, rowIndex) =>
           row.map((cell, colIndex) => (
@@ -93,11 +101,13 @@ const Sudoku9x9 = () => {
           ))
         )}
       </div>
+
       <div className="buttons">
         <button onClick={checkSolution}>Check Solution</button>
         <button onClick={resetGame}>Reset</button>
         <button onClick={showSolution}>Show Solution</button>
       </div>
+
       {message && <p className="message">{message}</p>}
     </div>
   );

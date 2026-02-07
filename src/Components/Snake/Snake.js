@@ -1,15 +1,18 @@
 import React, { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Snake.css";
 
 function SnakeGame() {
-  const [egg, setEgg] = useState({ x: 10, y: 10 }); // Egg's position
-  const [snake, setSnake] = useState([{ x: 5, y: 5 }]); // Snake's initial position
-  const [direction, setDirection] = useState({ x: 0, y: 0 }); // Direction of the snake
-  const [score, setScore] = useState(0); // Current score
+  const navigate = useNavigate();
+
+  const [egg, setEgg] = useState({ x: 10, y: 10 });
+  const [snake, setSnake] = useState([{ x: 5, y: 5 }]);
+  const [direction, setDirection] = useState({ x: 0, y: 0 });
+  const [score, setScore] = useState(0);
   const [highScore, setHighScore] = useState(
     parseInt(localStorage.getItem("high-score")) || 0
-  ); // High score
-  const [gameOver, setGameOver] = useState(false); // Game over flag
+  );
+  const [gameOver, setGameOver] = useState(false);
 
   const snakeRef = useRef(snake);
   const directionRef = useRef(direction);
@@ -18,11 +21,6 @@ function SnakeGame() {
     snakeRef.current = snake;
     directionRef.current = direction;
   }, [snake, direction]);
-
-  const handleGameOver = () => {
-    setGameOver(true);
-    resetGame();
-  };
 
   const resetGame = () => {
     setSnake([{ x: 5, y: 5 }]);
@@ -33,6 +31,11 @@ function SnakeGame() {
       y: Math.floor(Math.random() * 15) + 1,
     });
     setGameOver(false);
+  };
+
+  const handleGameOver = () => {
+    setGameOver(true);
+    resetGame();
   };
 
   const changeDirection = (key) => {
@@ -55,26 +58,29 @@ function SnakeGame() {
           y: prevSnake[0].y + directionRef.current.y,
         };
 
-        // Check if the snake hits the wall
-        if (newHead.x <= 0 || newHead.x > 15 || newHead.y <= 0 || newHead.y > 15) {
-          clearInterval(gameLoop);
+        // Wall collision
+        if (
+          newHead.x <= 0 ||
+          newHead.x > 15 ||
+          newHead.y <= 0 ||
+          newHead.y > 15
+        ) {
           handleGameOver();
           return prevSnake;
         }
 
-        // Check if the snake collides with itself
+        // Self collision
         for (let segment of prevSnake) {
           if (segment.x === newHead.x && segment.y === newHead.y) {
-            clearInterval(gameLoop);
             handleGameOver();
             return prevSnake;
           }
         }
 
-        // Check if the snake eats the egg
+        // Eat egg
         if (newHead.x === egg.x && newHead.y === egg.y) {
-          setScore((prevScore) => {
-            const newScore = prevScore + 1;
+          setScore((prev) => {
+            const newScore = prev + 1;
             if (newScore > highScore) {
               setHighScore(newScore);
               localStorage.setItem("high-score", newScore);
@@ -82,80 +88,62 @@ function SnakeGame() {
             return newScore;
           });
 
-          // New egg position after the snake eats it
           setEgg({
             x: Math.floor(Math.random() * 15) + 1,
             y: Math.floor(Math.random() * 15) + 1,
           });
 
-          // Grow the snake by adding a new segment at the head's position
           return [newHead, ...prevSnake];
         }
 
-        // Move the snake (add new head and remove tail)
         const newSnake = [newHead, ...prevSnake];
-        newSnake.pop(); // Remove the tail unless the snake eats the egg
+        newSnake.pop();
         return newSnake;
       });
     }, 200);
 
     return () => clearInterval(gameLoop);
-  }, [egg, gameOver, highScore]);
+  }, [egg, highScore]);
 
   return (
     <>
+      {/* Back Button */}
+      <button className="backButton" onClick={() => navigate("/")}>
+        ← Back to Home
+      </button>
+
       <div className="game-details">
         <span className="score">Score: {score}</span>
         <span className="high-score">High Score: {highScore}</span>
       </div>
+
       <div className="Container">
         <div className="wrapper">
-
           <div className="play-board">
             <div
               className="food"
-              style={{
-                gridArea: `${egg.y} / ${egg.x}`,
-              }}
+              style={{ gridArea: `${egg.y} / ${egg.x}` }}
             ></div>
+
             {snake.map((segment, index) => (
               <div
                 key={index}
                 className="head"
-                style={{
-                  gridArea: `${segment.y} / ${segment.x}`,
-                }}
+                style={{ gridArea: `${segment.y} / ${segment.x}` }}
               ></div>
             ))}
           </div>
         </div>
+
         <div className="arrow-keys">
-          <button
-            className="arrow-btn up"
-            onClick={() => changeDirection("ArrowUp")}
-          >
-            ↑
-          </button>
+          <button className="arrow-btn up" onClick={() => changeDirection("ArrowUp")}>↑</button>
+
           <div>
-            <button
-              className="arrow-btn left"
-              onClick={() => changeDirection("ArrowLeft")}
-            >
-              ←
-            </button>
-            <button
-              className="arrow-btn right"
-              onClick={() => changeDirection("ArrowRight")}
-            >
-              →
-            </button>
+            <button className="arrow-btn left" onClick={() => changeDirection("ArrowLeft")}>←</button>
+            <button className="arrow-btn right" onClick={() => changeDirection("ArrowRight")}>→</button>
           </div>
-          <button
-            className="arrow-btn down"
-            onClick={() => changeDirection("ArrowDown")}
-          >
-            ↓
-          </button>
+
+          <button className="arrow-btn down" onClick={() => changeDirection("ArrowDown")}>↓</button>
         </div>
       </div>
     </>
