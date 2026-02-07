@@ -80,7 +80,7 @@ const Sudoku9x9 = () => {
   return (
     <div className="sudoku-container">
       {/* Back Button */}
-      <button className="backButton" onClick={() => navigate("/")}>
+      <button className="backButton" onClick={() => navigate("/gaming")}>
         ← Back to Home
       </button>
 

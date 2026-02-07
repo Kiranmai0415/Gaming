@@ -108,7 +108,7 @@ function SnakeGame() {
   return (
     <>
       {/* Back Button */}
-      <button className="backButton" onClick={() => navigate("/")}>
+      <button className="backButton" onClick={() => navigate("/gaming")}>
         ← Back to Home
       </button>
 

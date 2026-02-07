@@ -88,7 +88,7 @@ const Sudoku5x5 = () => {
       {message && <p className="message">{message}</p>}
 
       {/* 🔙 Back Button */}
-      <button className="back-btn" onClick={() => navigate("/")}>
+      <button className="back-btn" onClick={() => navigate("/gaming")}>
         ⬅ Back to Home
       </button>
     </div>
